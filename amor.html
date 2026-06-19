@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Momentos Felices 🤍</title>
+    <style>
+        /* Paleta romántica y tierna: tonos rosa pastel, blanco puro y oro suave */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%);
+            --accent-pink: #ff8fa3;
+            --dark-rose: #a84355;
+            --text-color: #5c4146;
+            --shadow-color: rgba(255, 143, 163, 0.2);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            animation: fadeInDown 1s ease;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--dark-rose);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #7d5a61;
+            font-style: italic;
+        }
+
+        /* Contenedor del Collage Responsivo (Se adapta a PC y celular) */
+        .collage-container {
+            max-width: 1100px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-auto-rows: 320px;
+            gap: 1.5rem;
+            padding: 0.5rem;
+        }
+
+        /* Estilo para hacer que algunos elementos sean más grandes en pantallas de PC */
+        @media (min-width: 768px) {
+            .media-card.featured {
+                grid-row: span 2;
+                grid-column: span 1;
+            }
+            .media-card.wide {
+                grid-column: span 2;
+            }
+        }
+
+        /* Tarjetas del Collage con acabados pulidos y tiernos */
+        .media-card {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px var(--shadow-color);
+            border: 4px solid white;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        /* Efecto al pasar el cursor o tocar en el celular */
+        .media-card:hover {
+            transform: scale(1.03) translateY(-5px);
+            box-shadow: 0 15px 30px rgba(255, 110, 134, 0.35);
+            z-index: 2;
+        }
+
+        /* Ajuste perfecto para imágenes y videos dentro de las tarjetas */
+        .media-card img, 
+        .media-card video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .media-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Capa decorativa romántica con texto que aparece al interactuar */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(168, 67, 85, 0.85));
+            color: white;
+            padding: 1.5rem 1rem 1rem 1rem;
+            font-size: 0.95rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(10px);
+            pointer-events: none;
+        }
+
+        .media-card:hover .card-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .card-overlay span {
+            display: block;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--dark-rose);
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* Animaciones */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+         <audio src="Exit Music (For A Film)(MP3_160K).mp3" autoplay loop controls style="position:                   fixed; bottom: 10px; left: 10px; z-index: 999; height: 30px; opacity:   0.6;"></audio>
+
+<body>
+
+    <header>
+        <h1>Lugares que guardan tu sonrisa ❤️</h1>
+        <p>Cada vez que paso por aquellos rincones donde fuimos inmensamente felices, mi mente se llena de estos recuerdos. Momentos puros en los que nos amamos con todo el corazón.</p>
+    </header>
+
+    <main class="collage-container">
+        
+        <div class="media-card featured">
+            <img src="foto01.jpg" alt="Momento juntos">
+            <div class="card-overlay">
+                <span>Donde todo se detenía</span>
+                Tu felicidad iluminando el lugar.
+            </div>
+        </div>
+
+        <div class="media-card">
+            <video src="video01.mp4" autoplay muted loop playsinline></video>
+            <div class="card-overlay">
+                <span>Risas grabadas</span>
+                Esa mirada que siempre llevo conmigo.
+            </div>
+        </div>
+
+        <div class="media-card wide">
+            <img src="foto02.jpg" alt="Recuerdo especial">
+            <div class="card-overlay">
+                <span>Nuestro rincón favorito</span>
+                Donde supimos lo bonito que es quererse bien.
+            </div>
+        </div>
+
+        <div class="media-card">
+            <video src="video04.mp4" autoplay muted loop playsinline></video>
+            <div class="card-overlay">
+                <span>Instantes perfectos</span>
+                Teniéndolo todo con solo estar ahí.
+            </div>
+        </div>
+
+        <div class="media-card wide">
+            <img src="foto03.jpg" alt="Detalle bonito">
+            <div class="card-overlay">
+                <span>Abrazos eternos</span>
+                Un refugio perfecto en cualquier parte del mundo.        
+            </div>
+        </div>
+
+        <div class="media-card">
+           <video src="video02.mp4" autoplay muted loop playsinline></video>
+            <div class="card-overlay">
+                <span>Tu esencia clara</span>
+                Haciendo hermoso cada espacio compartido.
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Creado con amor para que estos recuerdos vivan para siempre ✨</p>
+    </footer>
+
+</body>
+</html>
